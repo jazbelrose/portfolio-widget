@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Widget</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="widget-shell">
+      <header class="titlebar">
+        <div class="drag-region">
+          <span class="app-mark" aria-hidden="true"></span>
+          <span class="title">Portfolio</span>
+        </div>
+        <div class="window-actions">
+          <button id="settingsButton" class="icon-button" title="Settings" aria-label="Settings" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.8 1.8 0 0 0 .36 1.98l.04.04a2.1 2.1 0 0 1-2.97 2.97l-.04-.04a1.8 1.8 0 0 0-1.98-.36 1.8 1.8 0 0 0-1.1 1.65V21.3a2.1 2.1 0 0 1-4.2 0v-.06a1.8 1.8 0 0 0-1.1-1.65 1.8 1.8 0 0 0-1.98.36l-.04.04a2.1 2.1 0 1 1-2.97-2.97l.04-.04A1.8 1.8 0 0 0 3.8 15a1.8 1.8 0 0 0-1.65-1.1H2.1a2.1 2.1 0 0 1 0-4.2h.06A1.8 1.8 0 0 0 3.8 8a1.8 1.8 0 0 0-.36-1.98l-.04-.04a2.1 2.1 0 0 1 2.97-2.97l.04.04A1.8 1.8 0 0 0 8.4 3.4a1.8 1.8 0 0 0 1.1-1.65V1.7a2.1 2.1 0 0 1 4.2 0v.06a1.8 1.8 0 0 0 1.1 1.65 1.8 1.8 0 0 0 1.98-.36l.04-.04a2.1 2.1 0 0 1 2.97 2.97l-.04.04A1.8 1.8 0 0 0 19.4 8a1.8 1.8 0 0 0 1.65 1.1h.06a2.1 2.1 0 0 1 0 4.2h-.06A1.8 1.8 0 0 0 19.4 15Z"/></svg>
+          </button>
+          <div id="settingsMenu" class="settings-menu hidden">
+            <button id="refreshMenuButton" class="menu-item" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.1 6.6M3 12A9 9 0 0 1 18.1 5.4M3 18v-6h6M21 6v6h-6"/></svg>
+              Refresh
+            </button>
+            <button id="addMenuButton" class="menu-item" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Add asset
+            </button>
+            <button id="visibilityMenuButton" class="menu-item" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><path d="M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></svg>
+              Hide values
+            </button>
+            <button id="displayModeMenuButton" class="menu-item" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 5v14"/></svg>
+              Display: Glass
+            </button>
+            <div class="menu-group">
+              <span>Accent</span>
+              <div class="swatch-row" aria-label="Accent color">
+                <button class="color-swatch green active" data-accent="green" type="button" title="Green" aria-label="Green"></button>
+                <button class="color-swatch blue" data-accent="blue" type="button" title="Blue" aria-label="Blue"></button>
+                <button class="color-swatch gold" data-accent="gold" type="button" title="Gold" aria-label="Gold"></button>
+                <button class="color-swatch rose" data-accent="rose" type="button" title="Rose" aria-label="Rose"></button>
+              </div>
+            </div>
+            <button id="pinMenuButton" class="menu-item" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5M5 17h14M9 3h6l1 7 3 4H5l3-4 1-7Z"/></svg>
+              Always on top
+            </button>
+            <div class="menu-divider"></div>
+            <button id="minimizeMenuButton" class="menu-item" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+              Minimize
+            </button>
+            <button id="closeMenuButton" class="menu-item danger" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              Close
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section class="summary">
+        <span class="summary-label">Current value</span>
+        <strong id="totalValue">$0.00</strong>
+        <div class="summary-row">
+          <span id="gainLoss">$0.00</span>
+          <span id="lastUpdated">Not synced</span>
+        </div>
+      </section>
+
+      <section id="emptyState" class="empty-state">
+        <strong>No assets yet</strong>
+        <span>Add a stock or crypto holding to start tracking your real position value.</span>
+      </section>
+
+      <section id="assetList" class="asset-list" aria-label="Holdings"></section>
+
+      <form id="assetForm" class="asset-form hidden">
+        <div class="form-header">
+          <strong id="formTitle">Add asset</strong>
+          <button id="cancelButton" class="icon-button" type="button" title="Cancel" aria-label="Cancel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <label>
+          <span>Type</span>
+          <select id="typeInput">
+            <option value="stock">Stock</option>
+            <option value="crypto">Crypto</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Symbol</span>
+          <input id="symbolInput" autocomplete="off" placeholder="AAPL or BTC">
+        </label>
+
+        <div class="split">
+          <label>
+            <span>Quantity</span>
+            <input id="quantityInput" inputmode="decimal" type="number" min="0" step="any" placeholder="10">
+          </label>
+          <label>
+            <span>Avg cost</span>
+            <input id="costInput" inputmode="decimal" type="number" min="0" step="any" placeholder="150.00">
+          </label>
+        </div>
+
+        <label>
+          <span>Name</span>
+          <input id="nameInput" autocomplete="off" placeholder="Optional">
+        </label>
+
+        <div class="form-actions">
+          <button id="deleteButton" class="text-button danger hidden" type="button">Delete</button>
+          <button class="text-button primary" type="submit">Save</button>
+        </div>
+      </form>
+    </main>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
